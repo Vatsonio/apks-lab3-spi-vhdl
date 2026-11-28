@@ -1,0 +1,32 @@
+[*] Файл збереження GTKWave для ЛР3: перший кадр режиму 0 (CLK_DIV = 4).
+[*] Відкрити: gtkwave build/wave.vcd tools/gtkwave_view.gtkw
+[*] Час у VCD з GHDL у фемтосекундах.
+[timestart] 60000000
+[size] 1700 465
+[pos] 20 20
+*-27.200000 -1
+[treeopen] tb_spi_master.
+[treeopen] tb_spi_master.dut.
+[sst_width] 220
+[signals_width] 230
+[sst_expanded] 0
+[sst_vpaned_height] 200
+@28
+tb_spi_master.dut.clk
+tb_spi_master.dut.rst
+tb_spi_master.dut.tx_start
+@22
+tb_spi_master.dut.tx_data[7:0]
+@24
+tb_spi_master.dut.u_tx.state_no
+@28
+tb_spi_master.dut.ss_n
+tb_spi_master.dut.sck
+tb_spi_master.dut.mosi
+tb_spi_master.dut.miso
+tb_spi_master.dut.sample
+tb_spi_master.dut.rx_valid
+@22
+tb_spi_master.dut.rx_data[7:0]
+@28
+tb_spi_master.dut.done
