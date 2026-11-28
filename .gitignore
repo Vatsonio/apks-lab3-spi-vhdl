@@ -1,0 +1,4 @@
+*.vcd
+*.cf
+work/
+build/
