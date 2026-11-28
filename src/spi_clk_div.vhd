@@ -1,51 +1,35 @@
--- =============================================================================
--- Файл        : spi_clk_div.vhd
--- Робота      : ЛР3 з АПКС, SPI Master (варіант 9: протокол SPI, мова VHDL)
--- Автор       : Лінчевський І. І., група КІ-406, НУ "Львівська політехніка", 2026
---
--- Призначення : дільник системної частоти для генератора SCK.
---   Формує строб tick тривалістю один такт clk щоразу, коли минає DIV тактів.
---   Один tick відповідає половині періоду SCK, тому частота лінії SCK
---       f_SCK = f_clk / (2 * DIV).
---   Поки clr = '1', лічильник стоїть на нулі: так автомат передавача
---   починає кожен відрізок часу (півперіод) з початку.
--- =============================================================================
 library ieee;
 use ieee.std_logic_1164.all;
 
 entity spi_clk_div is
   generic (
-    DIV : positive := 4                 -- тактів clk на півперіод SCK (1, 2, 3, ...)
+    DIV : positive := 4
   );
   port (
-    clk  : in  std_logic;               -- системний тактовий сигнал
-    rst  : in  std_logic;               -- синхронне скидання, активний рівень '1'
-    clr  : in  std_logic;               -- '1': тримати лічильник на нулі (автомат чекає)
-    tick : out std_logic                -- строб '1' на один такт: минув півперіод SCK
+    clk  : in  std_logic;
+    rst  : in  std_logic;
+    clr  : in  std_logic;
+    tick : out std_logic
   );
 end entity spi_clk_div;
 
 architecture rtl of spi_clk_div is
-  -- Лічильник тактів усередині півперіоду: 0, 1, ..., DIV-1, 0, ...
   signal cnt : natural range 0 to DIV-1 := 0;
 begin
 
-  -- Блок лічби. Скидання і clr мають пріоритет над рахунком.
   p_count : process (clk)
   begin
     if rising_edge(clk) then
       if rst = '1' or clr = '1' then
         cnt <= 0;
       elsif cnt = DIV-1 then
-        cnt <= 0;                       -- кінець півперіоду: почати новий
+        cnt <= 0;
       else
         cnt <= cnt + 1;
       end if;
     end if;
   end process p_count;
 
-  -- Строб видається в останньому такті півперіоду. Під час clr = '1'
-  -- строб заблоковано, щоб автомат не побачив хибного tick при DIV = 1.
   tick <= '1' when (cnt = DIV-1 and clr = '0') else '0';
 
 end architecture rtl;
